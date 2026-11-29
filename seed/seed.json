@@ -307,7 +307,10 @@
 					"type": "string"
 				}
 			],
-			"urlPattern": "/"
+			"urlPattern": "/",
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_institucional",
@@ -628,7 +631,10 @@
 					"type": "string"
 				}
 			],
-			"urlPattern": "/{slug}"
+			"urlPattern": "/{slug}",
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_niveles",
@@ -977,13 +983,16 @@
 					"type": "string"
 				}
 			],
-			"urlPattern": "/{slug}"
+			"urlPattern": "/{slug}",
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_nivel",
 			"label": "Nivel",
 			"labelSingular": "Nivel",
-			"description": "Textos, fotos y enlaces de las landings de cada nivel. Una entrada por nivel, con el mismo slug que su página (propuesta-pedagogica-nivel-inicial, -primario, -secundario), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
+			"description": "Textos, fotos y enlaces de las landings de cada nivel. Una entrada por nivel, con el mismo slug que su página (nivel-inicial, -primario, -secundario), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
 			"group": "Landings",
 			"supports": [
 				"drafts",
@@ -1321,13 +1330,16 @@
 					"type": "string"
 				}
 			],
-			"urlPattern": "/{slug}"
+			"urlPattern": "/{slug}",
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_idiomas",
 			"label": "Idiomas",
 			"labelSingular": "Idiomas",
-			"description": "Textos, fotos y enlaces de la landing Idiomas (/propuesta-pedagogica-idiomas). Una sola entrada, con el slug de su página (propuesta-pedagogica-idiomas), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
+			"description": "Textos, fotos y enlaces de la landing Idiomas (/idiomas). Una sola entrada, con el slug de su página (idiomas), traducida a cada idioma. El texto completo de la propuesta es el contenido de la página. Los enlaces internos se escriben con la dirección en español. Un campo vacío no se muestra.",
 			"group": "Landings",
 			"supports": [
 				"drafts",
@@ -1611,7 +1623,10 @@
 					"label": "III. Intercambio: foto",
 					"type": "image"
 				}
-			]
+			],
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_asociacion",
@@ -1777,7 +1792,10 @@
 					"label": "Cierre: botón, dirección",
 					"type": "string"
 				}
-			]
+			],
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_expo_uni",
@@ -1958,7 +1976,10 @@
 					"label": "Cierre: botón, texto (escribe al correo)",
 					"type": "string"
 				}
-			]
+			],
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_inscripciones",
@@ -2382,7 +2403,10 @@
 						"maxItems": 6
 					}
 				}
-			]
+			],
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_contacto",
@@ -2533,7 +2557,10 @@
 					"label": "Cómo llegar: texto del enlace a OpenStreetMap",
 					"type": "string"
 				}
-			]
+			],
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "landing_exalumnos",
@@ -2639,7 +2666,10 @@
 					"label": "II. Red: texto del enlace a Instagram",
 					"type": "string"
 				}
-			]
+			],
+			"admin": {
+				"quickCreate": false
+			}
 		},
 		{
 			"slug": "promociones",
@@ -2736,7 +2766,10 @@
 					"label": "Horario de atención",
 					"type": "string"
 				}
-			]
+			],
+			"admin": {
+				"quickCreate": false
+			}
 		}
 	]
 }

@@ -3,7 +3,7 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
 export interface LandingAsociacion {
   id: string;
@@ -43,11 +43,8 @@ export interface LandingContacto {
   headline?: string;
   lead?: string;
   address_label?: string;
-  address_lines?: { "line"?: string | null }[];
   phone_label?: string;
-  phones?: { "display"?: string | null; "tel"?: string | null }[];
   hours_label?: string;
-  hours?: string;
   form_title?: string;
   reason_label?: string;
   reason_placeholder?: string;
@@ -65,9 +62,7 @@ export interface LandingContacto {
   form_pending_message?: string;
   map_photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   map_label?: string;
-  map_google_url?: string;
   map_osm_label?: string;
-  map_osm_url?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -474,30 +469,8 @@ export interface Site {
   slug: string | null;
   status: string;
   title: string;
-  announcement?: string;
-  announcement_href?: string;
   address?: string;
-  phone?: string;
-  phone_tel?: string;
-  email?: string;
   hours?: string;
-  instagram_url?: string;
-  facebook_url?: string;
-  youtube_url?: string;
-  footer_note?: string;
-  logo_mark?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  logo_on_dark?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
-  cta_label?: string;
-  not_found_title?: string;
-  not_found_eyebrow?: string;
-  not_found_heading?: string;
-  not_found_text?: string;
-  not_found_translations?: { "lang"?: string | null; "text"?: string | null }[];
-  not_found_primary_label?: string;
-  not_found_primary_href?: string;
-  not_found_secondary_label?: string;
-  not_found_secondary_href?: string;
-  not_found_links_label?: string;
   phones?: { "display"?: string | null; "tel"?: string | null }[];
   map_google_url?: string;
   map_osm_url?: string;
@@ -507,10 +480,6 @@ export interface Site {
   byline?: BylineSummary | null;
   bylines?: ContentBylineCredit[];
   terms?: Record<string, TaxonomyTerm[]>;
-}
-
-export interface SiteReferences {
-  cta_page: ReferencePage<Page>;
 }
 
 declare module "emdash" {
@@ -528,8 +497,5 @@ declare module "emdash" {
     pages: Page;
     promociones: Promocione;
     site: Site;
-  }
-  interface EmDashCollectionReferences {
-    site: SiteReferences;
   }
 }
