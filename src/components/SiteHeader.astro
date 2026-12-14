@@ -4,15 +4,16 @@
 // - Main bar (80px, paper, gray-200 rule): "principal-izquierda" links, shield + name centered,
 //   "principal-derecha" links + the header button (site data). Sticky. The item of the current page is
 //   accent-ink with aria-current="page" (an item is also current on the pages of its children: Niveles).
-// - Phones and tablets (< lg): logo + "Menú" button opening a full-screen sheet with the native Popover API
+// - Phones and tablets (< lg): no top bar; a 64px bar with the logo and a menu icon button that opens a full-screen
+//   sheet (same logo and button position, links, language switch) with the native Popover API
 //   (no JS: Esc and the close button dismiss it, focus handling and aria-expanded come from the browser).
 // Every text and link comes from EmDash (site data and menus, see src/utils/site.ts); only the screen reader
 // and button labels are in src/i18n/ui.ts.
-import shield from "../assets/escudo.webp";
 import type { MenuItem } from "emdash";
 import { t, type Locale } from "../i18n/ui";
 import { isCurrent, type SiteChrome } from "../utils/site";
 import type { LanguageLink } from "../utils/languages";
+import HeaderLogo from "./ui/HeaderLogo.astro";
 import Icon from "./ui/Icon.astro";
 
 interface Props {
@@ -31,11 +32,12 @@ const pathname = Astro.url.pathname;
 const navLinks: MenuItem[] = [...menus.left, ...menus.right];
 const current = (item: MenuItem) => (isCurrent(item, pathname) ? "page" : undefined);
 const ctaCurrent = cta && isCurrent({ id: "cta", label: cta.label, url: cta.href, children: [] }, pathname) ? "page" : undefined;
+const toggle = "inline-flex size-11 shrink-0 items-center justify-center rounded-brand border border-gray-300 text-gray-800 lg:hidden";
 const linkClass =
 	"font-body text-[15px] font-semibold whitespace-nowrap text-gray-800 transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink lg:text-[13px] xl:text-sm min-[85rem]:text-[15px]";
 ---
 
-<nav aria-label={t(locale, "nav.top")} class="bg-gray-950">
+<nav aria-label={t(locale, "nav.top")} class="hidden bg-gray-950 lg:block">
 	<div class="mx-auto flex h-[38px] box-content max-w-7xl items-center justify-between gap-4 px-5 sm:px-10 lg:px-20 font-body text-[13px]">
 		<p class="hidden truncate text-gray-300 md:block">{addressLine}</p>
 		<ul class="ml-auto flex items-center gap-5 font-semibold text-gray-200 max-md:w-full max-md:[&>li:nth-child(2)]:ml-auto sm:gap-6">
@@ -74,21 +76,14 @@ const linkClass =
 </nav>
 
 <header class="sticky top-0 z-40 border-b border-gray-200 bg-paper">
-	<nav aria-label={t(locale, "nav.main")} class="mx-auto flex h-20 box-content max-w-7xl items-center justify-between gap-6 px-5 sm:px-10 lg:px-20 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-3 min-[85rem]:gap-6">
+	<nav aria-label={t(locale, "nav.main")} class="mx-auto flex h-16 lg:h-20 box-content max-w-7xl items-center justify-between gap-6 px-5 sm:px-10 lg:px-20 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-3 min-[85rem]:gap-6">
 		<ul class="hidden items-center gap-4 lg:flex min-[85rem]:gap-8">
 			{menus.left.map((l) => (
 				<li><a href={l.url} target={l.target} aria-current={current(l)} class={linkClass}>{l.label}</a></li>
 			))}
 		</ul>
 
-		<a href={homeHref} class="flex min-w-0 items-center gap-4 no-underline sm:gap-5 lg:justify-center">
-			<img src={shield.src} alt="" width={shield.width} height={shield.height} fetchpriority="high" class="h-10 w-auto shrink-0 sm:h-14 lg:h-11 min-[85rem]:h-14" />
-			<span class="flex flex-col">
-				<span class="font-display text-[13px] font-bold uppercase leading-[1.15] tracking-[0.02em] text-gray-950 min-[420px]:text-[16px] sm:text-[22px] lg:text-[14px] xl:text-[15px] min-[85rem]:text-[22px]">{siteName}</span>{" "}
-				{tagline && <span class="font-body text-[7px] font-semibold uppercase tracking-[0.2em] text-gray-600 min-[420px]:text-[8px] min-[420px]:tracking-[0.24em] sm:text-[10px] lg:whitespace-nowrap lg:text-[7px] lg:tracking-[0.2em] min-[85rem]:text-[10px] min-[85rem]:tracking-[0.24em]">{tagline}</span>}
-				<span class="sr-only">, {t(locale, "home")}</span>
-			</span>
-		</a>
+		<HeaderLogo homeHref={homeHref} siteName={siteName} tagline={tagline} locale={locale} />
 
 		<div class="hidden items-center justify-end gap-2 lg:flex xl:gap-3 min-[85rem]:gap-8">
 			<ul class="flex items-center gap-3 xl:gap-4 min-[85rem]:gap-8">
@@ -110,10 +105,10 @@ const linkClass =
 		<button
 			type="button"
 			popovertarget="menu-movil"
-			class="inline-flex min-h-11 items-center gap-2 rounded-brand border border-gray-300 px-4 font-body text-[15px] font-semibold text-gray-800 lg:hidden"
+			aria-label={t(locale, "menu.open")}
+			class={toggle}
 		>
-			<Icon name="list" size={20} />
-			{t(locale, "menu.open")}
+			<Icon name="list" size={24} />
 		</button>
 	</nav>
 
@@ -124,16 +119,16 @@ const linkClass =
 		aria-label={t(locale, "menu.open")}
 		class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-paper p-0 text-gray-950 open:flex open:flex-col lg:hidden"
 	>
-		<div class="flex h-20 shrink-0 items-center justify-between border-b border-gray-200 px-5 sm:px-10 lg:px-20">
-			<span class="font-display text-[21px] font-bold leading-tight sm:text-[25px]">{siteName}</span>
+		<div class="box-content flex h-16 shrink-0 items-center justify-between gap-6 border-b border-gray-200 px-5 sm:px-10">
+			<HeaderLogo homeHref={homeHref} siteName={siteName} tagline={tagline} locale={locale} />
 			<button
 				type="button"
 				popovertarget="menu-movil"
 				popovertargetaction="hide"
-				class="inline-flex min-h-11 items-center gap-2 rounded-brand border border-gray-300 px-4 font-body text-[15px] font-semibold text-gray-800"
+				aria-label={t(locale, "menu.close")}
+				class={toggle}
 			>
-				<Icon name="x" size={20} />
-				{t(locale, "menu.close")}
+				<Icon name="x" size={24} />
 			</button>
 		</div>
 		<nav aria-label={t(locale, "nav.mainSheet")} class="flex flex-1 flex-col gap-8 px-5 sm:px-10 lg:px-20 py-8">
@@ -152,6 +147,21 @@ const linkClass =
 					{cta.label}
 				</a>
 			)}
+			<ul class="flex gap-2 font-body text-[15px] font-semibold" aria-label={t(locale, "lang.label")}>
+				{languages.map((l) => (
+					<li>
+						{l.href ? (
+							<a href={l.href} hreflang={l.locale} lang={l.locale} aria-current={l.current ? "true" : undefined} class="inline-flex size-11 items-center justify-center rounded-brand border border-gray-300 text-gray-800 aria-[current=true]:border-gray-950 aria-[current=true]:bg-gray-950 aria-[current=true]:text-white">
+								{l.code}<span class="sr-only">, {l.label}</span>
+							</a>
+						) : (
+							<a role="link" aria-disabled="true" lang={l.locale} title={t(locale, "lang.unavailable")} class="inline-flex size-11 items-center justify-center rounded-brand border border-gray-200 text-gray-500">
+								{l.code}<span class="sr-only">, {l.label}, {t(locale, "lang.unavailable")}</span>
+							</a>
+						)}
+					</li>
+				))}
+			</ul>
 			<ul class="flex flex-wrap gap-x-8 gap-y-3 font-body text-[15px] font-semibold text-gray-800">
 				{menus.top.map((l) => (
 					<li><a href={l.url} target={l.target} class="inline-flex min-h-11 items-center hover:text-accent-ink">{l.label}</a></li>
