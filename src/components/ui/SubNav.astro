@@ -1,23 +1,26 @@
 ---
-// "En esta página" bar (Institucional, Nivel): 60px, paper, gray-200 bottom rule, sticky under the header.
-// Links are in-page anchors (#propuesta); give each target section that id. Scrolls horizontally on phones.
+// Bar under the header: 60px, paper, gray-200 bottom rule, sticky. Institucional and Nivel use it for in-page
+// anchors (#propuesta; give each target section that id), reading pages for the pages of their group
+// (utils/related.ts), the current one marked. Scrolls horizontally on phones; long lists wrap from lg.
 import Container from "./Container.astro";
 import { t } from "../../i18n/ui";
 
 interface Props {
-  items?: { label: string; href: string }[];
+  items?: { label: string; href: string; current?: boolean }[];
   label?: string;
 }
 const { items = [], label = t(Astro.currentLocale, "toc.title") } = Astro.props;
+// A long list needs the whole width: its visible label only shows on very wide screens
+const long = items.length > 6;
 ---
 
 <nav aria-label={label} class="sticky top-20 z-30 border-b border-gray-200 bg-paper/95 backdrop-blur-sm">
-  <Container class="flex h-[60px] items-center gap-6 overflow-x-auto sm:gap-9">
-    <span aria-hidden="true" class="hidden shrink-0 font-body text-[13px] font-semibold text-gray-600 sm:block">{label}</span>
-    <ul class="flex items-center gap-6 sm:gap-9">
+  <Container class:list={["flex h-[60px] items-center gap-6 overflow-x-auto lg:h-auto lg:min-h-[60px] lg:overflow-visible", !long && "sm:gap-9"]}>
+    <span aria-hidden="true" class:list={["hidden shrink-0 font-body text-[13px] font-semibold text-gray-600", long ? "2xl:block" : "sm:block"]}>{label}</span>
+    <ul class:list={["flex items-center gap-6 lg:flex-wrap lg:gap-y-0", !long && "sm:gap-9"]}>
       {items.map((item) => (
         <li class="shrink-0">
-          <a href={item.href} class="block py-2 font-body text-[15px] font-semibold whitespace-nowrap text-gray-700 hover:text-gray-950">{item.label}</a>
+          <a href={item.href} aria-current={item.current ? "page" : undefined} class="block py-2 font-body text-[15px] font-semibold whitespace-nowrap text-gray-700 hover:text-gray-950 aria-[current=page]:text-accent-ink">{item.label}</a>
         </li>
       ))}
     </ul>

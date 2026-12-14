@@ -10,8 +10,10 @@ interface Props {
   items: TocItem[];
   /** "inline": the collapsed block above the text. "aside": the sticky list in the left column. */
   variant: "inline" | "aside";
+  /** The page has the 60px bar under the header: the sticky list stops below it */
+  belowBar?: boolean;
 }
-const { items, variant } = Astro.props;
+const { items, variant, belowBar = false } = Astro.props;
 const title = t(Astro.currentLocale, "toc.title");
 const grouped = items.some((item) => item.level === 3) && items.some((item) => item.level === 2);
 const base = "block py-1.5 text-[15px] leading-snug underline-offset-4 hover:text-gray-950 hover:underline";
@@ -39,7 +41,7 @@ const itemClass = (level: 2 | 3, i: number) => (grouped && level === 2 && i > 0 
   </details>
 ) : (
   <aside class="hidden lg:block">
-    <nav aria-label={title} class="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pb-4">
+    <nav aria-label={title} class:list={["sticky overflow-y-auto pb-4", belowBar ? "top-44 max-h-[calc(100dvh-12rem)]" : "top-28 max-h-[calc(100dvh-8rem)]"]}>
       <p class="mb-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-600">{title}</p>
       <ul>
         {items.map((item, i) => (

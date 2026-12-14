@@ -10,7 +10,7 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "./ui/Breadcrumbs.astro";
 import Container from "./ui/Container.astro";
 import PageToc from "./ui/PageToc.astro";
-import RelatedTabs from "./ui/RelatedTabs.astro";
+import SubNav from "./ui/SubNav.astro";
 import PortableHeading from "./portable/PortableHeading.astro";
 import PortableLink from "./portable/PortableLink.astro";
 import { t, toLocale } from "../i18n/ui";
@@ -67,15 +67,15 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
 	wide
 >
+	{related.length > 0 && <SubNav items={related} label={t(locale, "related.label")} />}
 	<Container as="header" class="pt-10 sm:pt-14 lg:pt-16">
 		<div class="flex flex-col gap-6 border-b border-gray-200 pb-10 sm:pb-14">
-			{related.length > 0 && <RelatedTabs links={related} />}
 			<Breadcrumbs items={crumbs} />
 			<h1 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl lg:text-6xl">{page.data.title}</h1>
 		</div>
 	</Container>
 	<Container class:list={["py-10 sm:py-14", showToc && "lg:grid lg:grid-cols-[16rem_minmax(0,48rem)] lg:gap-16"]}>
-		{showToc && <PageToc items={toc} variant="aside" />}
+		{showToc && <PageToc items={toc} variant="aside" belowBar={related.length > 0} />}
 		<div class="max-w-3xl">
 			{showToc && (
 				<div class="mb-8 lg:hidden">
@@ -83,7 +83,7 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 				</div>
 			)}
 			{/* Links use the accent ink color, never blue */}
-			<div class="prose prose-lg max-w-none prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline [&>*:first-child]:mt-0">
+			<div class:list={["prose prose-lg max-w-none prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline [&>*:first-child]:mt-0", related.length > 0 && "prose-headings:scroll-mt-16"]}>
 				<PortableText value={content} components={components} />
 			</div>
 		</div>
