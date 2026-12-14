@@ -73,10 +73,10 @@ const blocks = [
 	<Container class="pt-10 pb-12 text-center sm:pt-16 lg:pt-[88px] lg:pb-[88px]">
 		<Breadcrumbs class="mb-7 text-left lg:mb-8" items={crumbs} />
 		<div class="flex flex-col items-center gap-7 lg:gap-8">
-			<h1 class="max-w-[1000px] font-display text-display-lg font-semibold text-balance text-gray-950" data-hero-in style="--i: 1">
+			<h1 class="max-w-5xl font-display text-display-lg font-semibold text-balance text-gray-950" data-hero-in style="--i: 1">
 				{data.hero_title ?? page.data.title}
 			</h1>
-			{data.hero_lead && <p class="max-w-[760px] font-body text-lead text-gray-700" data-hero-in style="--i: 2">{data.hero_lead}</p>}
+			{data.hero_lead && <p class="max-w-3xl font-body text-lead text-gray-700" data-hero-in style="--i: 2">{data.hero_lead}</p>}
 		</div>
 	</Container>
 
@@ -103,7 +103,7 @@ const blocks = [
 		<Section tone="muted" aria-labelledby="promueve-t">
 			<div class="grid gap-10 lg:grid-cols-[440px_1fr] lg:gap-24">
 				<SectionTitle numeral="I." title={data.purposes_title ?? ""} id="promueve-t" reveal>
-					{data.purposes_note && <p class="max-w-[440px] text-sm">{data.purposes_note}</p>}
+					{data.purposes_note && <p class="max-w-md text-sm">{data.purposes_note}</p>}
 				</SectionTitle>
 				<ol class="flex flex-col" data-reveal-stagger>
 					{purposes.map((item) => (
@@ -142,7 +142,7 @@ const blocks = [
 						data-reveal="fade-up"
 					>
 						{block.eyebrow && <Eyebrow tone="accent" as="p">{`${block.numeral} ${block.eyebrow}`}</Eyebrow>}
-						<p class="max-w-[560px] font-display text-[24px] leading-[1.3] font-medium text-white sm:text-[30px]">{block.text}</p>
+						<p class="max-w-xl font-display text-[24px] leading-[1.3] font-medium text-white sm:text-[30px]">{block.text}</p>
 					</div>
 				))}
 			</div>
@@ -153,7 +153,7 @@ const blocks = [
 	{data.contact_title && (
 		<section class="border-t border-gray-200 bg-paper" aria-labelledby="asociarse-t">
 			<Container class="flex flex-col gap-8 py-section-sm lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-				<div class="flex max-w-[760px] flex-col gap-2.5" data-reveal="fade-up">
+				<div class="flex max-w-3xl flex-col gap-2.5" data-reveal="fade-up">
 					<h2 id="asociarse-t" class="font-display text-title font-semibold text-gray-950">{data.contact_title}</h2>
 					{data.contact_text && <p class="font-body text-[17px] leading-[1.6] text-gray-700">{data.contact_text}</p>}
 				</div>

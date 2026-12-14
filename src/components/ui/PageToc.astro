@@ -1,8 +1,8 @@
 ---
 // "En esta página": index of the headings of a long generic page. No JavaScript: plain anchor links.
 // Phones and tablets: a collapsed <details> above the text. From lg: a sticky list in the left column.
-// When the text has subsections, its sections (h2) are bold and set apart, and the h3 entries go gray under
-// them along a thin line.
+// When the text has subsections, its sections (h2) are bold and the h3 entries go gray under them along a thin
+// line. Every entry has the same vertical spacing.
 import type { TocItem } from "../../utils/toc";
 import { t } from "../../i18n/ui";
 
@@ -21,7 +21,6 @@ const linkClass = (level: 2 | 3) => [
   base,
   !grouped ? "text-gray-700" : level === 2 ? "font-semibold text-gray-950" : "border-l border-gray-300 pl-3 text-gray-600",
 ];
-const itemClass = (level: 2 | 3, i: number) => (grouped && level === 2 && i > 0 ? "mt-3" : "");
 ---
 
 {variant === "inline" ? (
@@ -31,8 +30,8 @@ const itemClass = (level: 2 | 3, i: number) => (grouped && level === 2 && i > 0 
     </summary>
     <nav aria-label={title} class="border-t border-gray-200 px-4 py-2">
       <ul>
-        {items.map((item, i) => (
-          <li class={itemClass(item.level, i)}>
+        {items.map((item) => (
+          <li>
             <a href={`#${item.id}`} class:list={linkClass(item.level)}>{item.text}</a>
           </li>
         ))}
@@ -44,8 +43,8 @@ const itemClass = (level: 2 | 3, i: number) => (grouped && level === 2 && i > 0 
     <nav aria-label={title} class:list={["sticky overflow-y-auto pb-4", belowBar ? "top-44 max-h-[calc(100dvh-12rem)]" : "top-28 max-h-[calc(100dvh-8rem)]"]}>
       <p class="mb-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-600">{title}</p>
       <ul>
-        {items.map((item, i) => (
-          <li class={itemClass(item.level, i)}>
+        {items.map((item) => (
+          <li>
             <a href={`#${item.id}`} class:list={linkClass(item.level)}>{item.text}</a>
           </li>
         ))}

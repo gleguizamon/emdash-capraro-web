@@ -3,16 +3,17 @@
 // 80 px, goes outside the width: box-content):
 // - "7xl" (default, 1280): header, footer, portadas and grids;
 // - "5xl" (1024): long institutional reading (a page with an index: Historia, Propuesta educativa, Admisiones);
+// - "4xl" (896): institutional pages without an index (the "Ancho de lectura" field of the page);
 // - "3xl" (768): single articles and notices (65 to 75 characters per line).
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"div"> {
   as?: "div" | "header" | "footer" | "nav" | "article";
-  width?: "7xl" | "5xl" | "3xl";
+  width?: "7xl" | "5xl" | "4xl" | "3xl";
 }
 
 const { as: Tag = "div", width = "7xl", class: className, ...rest } = Astro.props;
-const widths = { "7xl": "max-w-7xl", "5xl": "max-w-5xl", "3xl": "max-w-3xl" };
+const widths = { "7xl": "max-w-7xl", "5xl": "max-w-5xl", "4xl": "max-w-4xl", "3xl": "max-w-3xl" };
 ---
 
 <Tag class:list={["mx-auto box-content px-5 sm:px-10 lg:px-20", widths[width], className]} {...rest}>

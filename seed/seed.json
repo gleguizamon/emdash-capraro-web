@@ -64,6 +64,17 @@
 					}
 				},
 				{
+					"slug": "reading_width",
+					"label": "Ancho de lectura (vacío: artículo)",
+					"type": "select",
+					"translatable": false,
+					"validation": {
+						"options": [
+							"institucional"
+						]
+					}
+				},
+				{
 					"slug": "template",
 					"label": "Diseño",
 					"type": "select",
