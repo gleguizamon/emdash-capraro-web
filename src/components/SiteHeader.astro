@@ -32,7 +32,7 @@ const navLinks: MenuItem[] = [...menus.left, ...menus.right];
 const current = (item: MenuItem) => (isCurrent(item, pathname) ? "page" : undefined);
 const ctaCurrent = cta && isCurrent({ id: "cta", label: cta.label, url: cta.href, children: [] }, pathname) ? "page" : undefined;
 const linkClass =
-	"font-body text-[15px] font-semibold whitespace-nowrap text-gray-800 transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink lg:text-sm xl:text-[15px]";
+	"font-body text-[15px] font-semibold whitespace-nowrap text-gray-800 transition-colors hover:text-accent-ink aria-[current=page]:text-accent-ink lg:text-[13px] xl:text-sm min-[85rem]:text-[15px]";
 ---
 
 <nav aria-label={t(locale, "nav.top")} class="bg-gray-950">
@@ -74,24 +74,24 @@ const linkClass =
 </nav>
 
 <header class="sticky top-0 z-40 border-b border-gray-200 bg-paper">
-	<nav aria-label={t(locale, "nav.main")} class="mx-auto flex h-20 max-w-site items-center justify-between gap-6 px-gutter lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-3 xl:gap-6">
-		<ul class="hidden items-center gap-4 lg:flex xl:gap-8">
+	<nav aria-label={t(locale, "nav.main")} class="mx-auto flex h-20 max-w-site items-center justify-between gap-6 px-gutter lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-3 min-[85rem]:gap-6">
+		<ul class="hidden items-center gap-4 lg:flex min-[85rem]:gap-8">
 			{menus.left.map((l) => (
 				<li><a href={l.url} target={l.target} aria-current={current(l)} class={linkClass}>{l.label}</a></li>
 			))}
 		</ul>
 
-		<a href={homeHref} class="flex min-w-0 items-center gap-2.5 no-underline sm:gap-3 lg:justify-center">
-			<img src={shield.src} alt="" width={shield.width} height={shield.height} fetchpriority="high" class="h-10 w-auto shrink-0 sm:h-14 lg:h-11 xl:h-14" />
+		<a href={homeHref} class="flex min-w-0 items-center gap-4 no-underline sm:gap-5 lg:justify-center">
+			<img src={shield.src} alt="" width={shield.width} height={shield.height} fetchpriority="high" class="h-10 w-auto shrink-0 sm:h-14 lg:h-11 min-[85rem]:h-14" />
 			<span class="flex flex-col">
-				<span class="font-display text-[13px] font-bold uppercase leading-[1.15] tracking-[0.02em] text-gray-950 min-[420px]:text-[16px] sm:text-[22px] lg:text-[15px] xl:text-[22px]">{siteName}</span>{" "}
-				{tagline && <span class="font-body text-[7px] font-semibold uppercase tracking-[0.2em] text-gray-600 min-[420px]:text-[8px] min-[420px]:tracking-[0.24em] sm:text-[10px] lg:whitespace-nowrap lg:text-[7px] lg:tracking-[0.2em] xl:text-[10px] xl:tracking-[0.24em]">{tagline}</span>}
+				<span class="font-display text-[13px] font-bold uppercase leading-[1.15] tracking-[0.02em] text-gray-950 min-[420px]:text-[16px] sm:text-[22px] lg:text-[14px] xl:text-[15px] min-[85rem]:text-[22px]">{siteName}</span>{" "}
+				{tagline && <span class="font-body text-[7px] font-semibold uppercase tracking-[0.2em] text-gray-600 min-[420px]:text-[8px] min-[420px]:tracking-[0.24em] sm:text-[10px] lg:whitespace-nowrap lg:text-[7px] lg:tracking-[0.2em] min-[85rem]:text-[10px] min-[85rem]:tracking-[0.24em]">{tagline}</span>}
 				<span class="sr-only">, {t(locale, "home")}</span>
 			</span>
 		</a>
 
-		<div class="hidden items-center justify-end gap-3 lg:flex xl:gap-8">
-			<ul class="flex items-center gap-4 xl:gap-8">
+		<div class="hidden items-center justify-end gap-2 lg:flex xl:gap-3 min-[85rem]:gap-8">
+			<ul class="flex items-center gap-3 xl:gap-4 min-[85rem]:gap-8">
 				{menus.right.map((l) => (
 					<li><a href={l.url} target={l.target} aria-current={current(l)} class={linkClass}>{l.label}</a></li>
 				))}
@@ -100,7 +100,7 @@ const linkClass =
 				<a
 					href={cta.href}
 					aria-current={ctaCurrent}
-					class="rounded-brand bg-accent px-3.5 py-[11px] font-body text-sm font-semibold whitespace-nowrap text-gray-950 transition-colors hover:bg-accent-ink hover:text-white xl:px-[22px] xl:text-[15px]"
+					class="rounded-brand bg-accent px-3 py-[11px] font-body text-sm font-semibold whitespace-nowrap text-gray-950 transition-colors hover:bg-accent-ink hover:text-white xl:px-3.5 min-[85rem]:px-[22px] min-[85rem]:text-[15px]"
 				>
 					{cta.label}
 				</a>
