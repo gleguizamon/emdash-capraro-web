@@ -171,7 +171,7 @@ const anchor = "scroll-mt-16";
 					<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
 						<h1 class="font-display text-display-xl font-semibold text-balance text-white" data-hero-in style="--i: 1">{title}</h1>
 						{data.hero_lead && (
-							<p class="max-w-[440px] font-body text-[17px] leading-normal text-gray-100 lg:text-lg" data-hero-in style="--i: 2">
+							<p class="max-w-md font-body text-[17px] leading-normal text-gray-100 lg:text-lg" data-hero-in style="--i: 2">
 								{data.hero_lead}
 							</p>
 						)}
@@ -323,7 +323,7 @@ const anchor = "scroll-mt-16";
 	{(data.cta_title || data.cta_primary_label) && (
 		<Section tone="accent" space="none" aria-labelledby="admisiones-t" class="py-14 lg:py-20">
 			<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12" data-reveal>
-				<div class="flex max-w-[720px] flex-col gap-2.5">
+				<div class="flex max-w-2xl flex-col gap-2.5">
 					<h2 id="admisiones-t" class="font-display text-[36px] leading-[1.15] font-semibold text-gray-950 lg:text-[44px]">
 						{data.cta_title ?? data.cta_primary_label}
 					</h2>

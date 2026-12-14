@@ -1,47 +1,51 @@
 ---
 // "En esta página": index of the headings of a long generic page. No JavaScript: plain anchor links.
-// Phones and tablets: a collapsed <details> above the text. From xl: a sticky list in the left margin,
-// outside the 48rem text column. From 2xl the right offset is 50% - 40rem: column edge (24rem) + 2rem gap + 14rem list.
-// z-20 keeps it above the text sections (relative z-10, full width) so its links stay clickable.
+// Phones and tablets: a collapsed <details> above the text. From lg: a sticky list in the left column.
+// When the text has subsections, its sections (h2) are bold and the h3 entries go gray under them along a thin
+// line. Every entry has the same vertical spacing.
 import type { TocItem } from "../../utils/toc";
 import { t } from "../../i18n/ui";
 
 interface Props {
   items: TocItem[];
-  /** "inline": the collapsed block above the text. "aside": the sticky list in the margin. */
+  /** "inline": the collapsed block above the text. "aside": the sticky list in the left column. */
   variant: "inline" | "aside";
+  /** The page has the 60px bar under the header: the sticky list stops below it */
+  belowBar?: boolean;
 }
-const { items, variant } = Astro.props;
+const { items, variant, belowBar = false } = Astro.props;
 const title = t(Astro.currentLocale, "toc.title");
-const link =
-  "block py-1.5 text-[15px] leading-snug text-gray-700 underline-offset-4 hover:text-gray-950 hover:underline focus-visible:outline-accent";
+const grouped = items.some((item) => item.level === 3) && items.some((item) => item.level === 2);
+const base = "block py-1 text-[14px] leading-snug underline-offset-4 hover:text-gray-950 hover:underline";
+const linkClass = (level: 2 | 3) => [
+  base,
+  !grouped ? "text-gray-700" : level === 2 ? "font-semibold text-gray-950" : "border-l border-gray-300 pl-3 text-gray-600",
+];
 ---
 
 {variant === "inline" ? (
-  <div class="mx-auto mt-8 max-w-3xl px-4 sm:px-6 xl:hidden">
-  <details class="rounded-brand border border-gray-300 bg-white">
+  <details class="rounded-brand border border-gray-300 bg-white lg:hidden">
     <summary class="flex min-h-11 cursor-pointer items-center px-4 font-body text-sm font-semibold text-gray-950">
       {title}
     </summary>
     <nav aria-label={title} class="border-t border-gray-200 px-4 py-2">
       <ul>
         {items.map((item) => (
-          <li class={item.level === 3 ? "pl-4" : ""}>
-            <a href={`#${item.id}`} class={link}>{item.text}</a>
+          <li>
+            <a href={`#${item.id}`} class:list={linkClass(item.level)}>{item.text}</a>
           </li>
         ))}
       </ul>
     </nav>
   </details>
-  </div>
 ) : (
-  <aside class="pointer-events-none absolute inset-y-0 right-8 z-20 hidden w-48 xl:block 2xl:right-[max(2rem,calc(50%-40rem))] 2xl:w-56">
-    <nav aria-label={title} class="pointer-events-auto sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pt-10">
-      <p class="mb-2 font-body text-sm font-semibold text-gray-950">{title}</p>
-      <ul class="border-l border-gray-300">
+  <aside class="hidden lg:block">
+    <nav aria-label={title} class:list={["sticky overflow-y-auto pb-4", belowBar ? "top-44 max-h-[calc(100dvh-12rem)]" : "top-28 max-h-[calc(100dvh-8rem)]"]}>
+      <p class="mb-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-600">{title}</p>
+      <ul>
         {items.map((item) => (
-          <li class={item.level === 3 ? "pl-7" : "pl-3"}>
-            <a href={`#${item.id}`} class={link}>{item.text}</a>
+          <li>
+            <a href={`#${item.id}`} class:list={linkClass(item.level)}>{item.text}</a>
           </li>
         ))}
       </ul>

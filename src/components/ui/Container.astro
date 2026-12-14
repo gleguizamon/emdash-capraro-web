@@ -1,21 +1,21 @@
 ---
-// Page-width wrapper: 1440 max with the design's side padding (20 / 40 / 80 px), so content is 1280 wide
-// on desktop like the Pencil frames (it stays 1280 and centered on wider screens). `size="prose"` is a
-// 720 column for long text.
+// Page-width wrapper, with Tailwind's standard widths so the site keeps one set of guides (the padding, 20 / 40 /
+// 80 px, goes outside the width: box-content):
+// - "7xl" (default, 1280): header, footer, portadas and grids;
+// - "5xl" (1024): long institutional reading (a page with an index: Historia, Propuesta educativa, Admisiones);
+// - "4xl" (896): institutional pages without an index (the "Ancho de lectura" field of the page);
+// - "3xl" (768): single articles and notices (65 to 75 characters per line).
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"div"> {
   as?: "div" | "header" | "footer" | "nav" | "article";
-  size?: "site" | "prose";
+  width?: "7xl" | "5xl" | "4xl" | "3xl";
 }
 
-const { as: Tag = "div", size = "site", class: className, ...rest } = Astro.props;
-const width = {
-  site: "max-w-site",
-  prose: "max-w-[calc(var(--container-prose)+10rem)]",
-}[size];
+const { as: Tag = "div", width = "7xl", class: className, ...rest } = Astro.props;
+const widths = { "7xl": "max-w-7xl", "5xl": "max-w-5xl", "4xl": "max-w-4xl", "3xl": "max-w-3xl" };
 ---
 
-<Tag class:list={["mx-auto w-full px-gutter", width, className]} {...rest}>
+<Tag class:list={["mx-auto box-content px-5 sm:px-10 lg:px-20", widths[width], className]} {...rest}>
   <slot />
 </Tag>

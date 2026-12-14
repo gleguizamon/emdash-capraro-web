@@ -113,14 +113,14 @@ const anchor = "scroll-mt-[60px]";
 
 <Layout title={page.data.title} description={pageDescription(page)} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
 	{/* Portada: text on paper (left) + photo (right, full height) */}
-	<header class:list={["mx-auto grid w-full max-w-site lg:min-h-[600px]", heroPhoto && "lg:grid-cols-[minmax(0,800fr)_minmax(0,640fr)]"]}>
-		<div class="flex flex-col gap-10 px-gutter pt-10 pb-12 sm:pt-16 lg:justify-between lg:pt-[88px] lg:pr-16 lg:pb-[72px]">
+	<header class:list={["mx-auto grid box-content max-w-7xl lg:min-h-[600px] lg:px-20", heroPhoto && "lg:grid-cols-[minmax(0,800fr)_minmax(0,640fr)]"]}>
+		<div class="flex flex-col gap-10 px-5 sm:px-10 lg:pl-0 pt-10 pb-12 sm:pt-16 lg:justify-between lg:pt-[88px] lg:pr-16 lg:pb-[72px]">
 			<div class="flex flex-col gap-6 lg:gap-7">
 				<Breadcrumbs items={crumbs} />
-				<h1 class="max-w-[656px] font-display text-display-lg font-semibold text-balance text-gray-950 lg:text-wrap" data-hero-in style="--i: 0">
+				<h1 class="max-w-2xl font-display text-display-lg font-semibold text-balance text-gray-950 lg:text-wrap" data-hero-in style="--i: 0">
 					{data.hero_title ?? page.data.title}
 				</h1>
-				{data.hero_lead && <p class="max-w-[656px] font-body text-lead text-gray-700" data-hero-in style="--i: 1">{data.hero_lead}</p>}
+				{data.hero_lead && <p class="max-w-2xl font-body text-lead text-gray-700" data-hero-in style="--i: 1">{data.hero_lead}</p>}
 			</div>
 			{facts.length > 0 && (
 				<div data-hero-in style="--i: 2">
@@ -151,7 +151,7 @@ const anchor = "scroll-mt-[60px]";
 		<Section id="propuesta" aria-labelledby="propuesta-t" class={anchor}>
 			<div class="grid gap-10 lg:grid-cols-[420px_minmax(0,1fr)] lg:gap-24">
 				<SectionTitle numeral="I." title={data.proposal_title} id="propuesta-t" reveal>
-					{data.proposal_note && <p class="max-w-[420px]">{data.proposal_note}</p>}
+					{data.proposal_note && <p class="max-w-md">{data.proposal_note}</p>}
 				</SectionTitle>
 				<div class="flex flex-col gap-10 lg:pt-3">
 					{data.proposal_quote && (
@@ -190,7 +190,7 @@ const anchor = "scroll-mt-[60px]";
 		<Section id="edificio" tone="muted" space="md" aria-labelledby="edificio-t" class={anchor}>
 			<div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-20">
 				<SectionTitle numeral="II." title={data.building_title} id="edificio-t" reveal />
-				<div class="flex max-w-[420px] flex-col gap-3">
+				<div class="flex max-w-md flex-col gap-3">
 					{data.building_location && <p class="font-body text-[15px] leading-[1.6] text-gray-700">{data.building_location}</p>}
 					{data.building_link_label && links.building && <TextLink href={links.building}>{data.building_link_label}</TextLink>}
 				</div>
@@ -203,7 +203,7 @@ const anchor = "scroll-mt-[60px]";
 	{data.phones_title && (
 		<Section id="schule-ohne-handy" space="none" aria-labelledby="schule-t" class:list={[anchor, "py-16 lg:py-24"]}>
 			<div class="flex flex-col gap-8 rounded-brand bg-accent-soft p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:px-16 lg:py-14" data-reveal="fade-up">
-				<div class="flex max-w-[869px] flex-col gap-4 lg:gap-5">
+				<div class="flex max-w-4xl flex-col gap-4 lg:gap-5">
 					<Eyebrow>{data.phones_eyebrow ? `III. ${data.phones_eyebrow}` : "III."}</Eyebrow>
 					<h2 id="schule-t" class="font-serif text-[clamp(1.75rem,1.4rem+1.5vw,2.5rem)] leading-[1.1] font-normal text-balance text-gray-950">{data.phones_title}</h2>
 					{data.phones_lead && <p class="font-body text-[17px] leading-[1.6] text-gray-800">{data.phones_lead}</p>}
@@ -231,7 +231,7 @@ const anchor = "scroll-mt-[60px]";
 							imgClass="grayscale"
 							sizes="(min-width: 1024px) 440px, 100vw"
 							reveal
-							class="max-w-[440px]"
+							class="max-w-md"
 						/>
 					</div>
 				)}
@@ -293,7 +293,7 @@ const anchor = "scroll-mt-[60px]";
 	{data.visit_title && (
 		<Section space="none" aria-labelledby="visita-t" class="py-16 lg:py-24">
 			<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12" data-reveal="fade-up">
-				<div class="flex max-w-[720px] flex-col gap-3">
+				<div class="flex max-w-2xl flex-col gap-3">
 					<h2 id="visita-t" class="font-display text-display-md font-semibold text-gray-950">{data.visit_title}</h2>
 					{data.visit_lead && <p class="font-body text-[17px] leading-[1.6] text-gray-700">{data.visit_lead}</p>}
 				</div>

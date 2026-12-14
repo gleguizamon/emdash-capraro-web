@@ -1,20 +1,24 @@
 ---
-// Generic page (every page without its own landing): breadcrumbs, centered title and the Portable Text
-// content in a reading column. A long page (TOC_MIN_ITEMS headings or more) gets the "En esta página"
-// index: a collapsed block above the text on phones, a sticky list in the right margin from xl.
-// Same design as the generic view of the Sanity frontend ([...slug].astro there).
+// Generic page (every page without its own landing), a reading layout: breadcrumbs and title aligned left
+// with the site header, a rule, and the Portable Text content in a reading column. A long page (TOC_MIN_ITEMS
+// headings or more) gets the "En esta página" index: a sticky list on the left from lg, a collapsed block
+// above the text below that.
 import { getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "./ui/Breadcrumbs.astro";
+import Carousel from "./ui/Carousel.astro";
 import Container from "./ui/Container.astro";
 import PageToc from "./ui/PageToc.astro";
+import SubNav from "./ui/SubNav.astro";
 import PortableHeading from "./portable/PortableHeading.astro";
 import PortableLink from "./portable/PortableLink.astro";
 import { t, toLocale } from "../i18n/ui";
 import { TOC_MIN_ITEMS, blockText, tocItems, withHeadingIds } from "../utils/toc";
-import { HOME_SLUG, loadPage, type LoadedPage } from "../utils/pages";
+import { HOME_SLUG, loadPage, spanishSlug, type LoadedPage } from "../utils/pages";
+import { relatedLinks } from "../utils/related";
+import type { ImageValue } from "../utils/media";
 
 interface Props {
 	page: LoadedPage;
@@ -52,6 +56,14 @@ const crumbs = [
 	...parents.flatMap((p) => (p ? [{ label: p.page.data.title, href: getRelativeLocaleUrl(locale, `/${p.page.id}`).replace(/\/$/, "") }] : [])),
 	{ label: page.data.title },
 ];
+const esSlug = await spanishSlug(page, locale);
+const photos = (((page.data as { carousel?: { photo?: ImageValue }[] }).carousel ?? []).map((item) => item.photo).filter(Boolean)) as ImageValue[];
+// Photo pages (a gallery and hardly any text) are a grid on the whole frame. Long pages with an index get the
+// wider reading frame; institutional ones (field "Ancho de lectura") a middle one; the rest read like an article.
+const photoPage = content.some((n) => n._type === "gallery") && firstText.split(" ").length < 100;
+const institutional = (page.data as { reading_width?: string }).reading_width === "institucional";
+const width = photoPage ? "7xl" : showToc ? "5xl" : institutional ? "4xl" : "3xl";
+const related = esSlug ? await relatedLinks(esSlug, locale) : [];
 const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: PortableHeading }, mark: { link: PortableLink } };
 ---
 
@@ -63,20 +75,49 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
 	wide
 >
-	<Container as="header" class="flex flex-col gap-6 pt-10 sm:pt-16 lg:gap-7 lg:pt-[88px]">
-		<Breadcrumbs items={crumbs} />
-		<h1 class="mx-auto mt-2 max-w-3xl text-center font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl">{page.data.title}</h1>
+	{related.length > 0 && <SubNav items={related} label={t(locale, "related.label")} />}
+	<Container as="header" width={width} class="pt-8 lg:pt-10">
+		<div class="flex flex-col gap-4 border-b border-gray-200 pb-8">
+			<Breadcrumbs items={crumbs} />
+			<h1 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl">{page.data.title}</h1>
+		</div>
 	</Container>
-	{showToc && <PageToc items={toc} variant="inline" />}
-	<div class="relative [&>section]:relative [&>section]:z-10">
-		{showToc && <PageToc items={toc} variant="aside" />}
-		<section class="px-4 py-10 sm:px-6 sm:py-14">
-			<div class="mx-auto max-w-3xl">
-				{/* Links use the accent ink color, never blue */}
-				<div class="prose prose-lg max-w-none prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline">
-					<PortableText value={content} components={components} />
+	<Container width={width} class:list={["py-10", showToc && "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12"]}>
+		{showToc && <PageToc items={toc} variant="aside" belowBar={related.length > 0} />}
+		<div class="min-w-0">
+			{showToc && (
+				<div class="mb-8 lg:hidden">
+					<PageToc items={toc} variant="inline" />
 				</div>
+			)}
+			{photos.length > 0 && <Carousel photos={photos} />}
+			{/* Links use the accent ink color, never blue */}
+			<div class:list={["prose max-w-none leading-7 prose-headings:text-gray-950 prose-h2:mt-10 prose-h2:mb-3 prose-h2:text-2xl prose-h3:mt-7 prose-h3:mb-2 prose-h3:text-lg prose-p:my-4 prose-p:text-gray-800 prose-ul:my-4 prose-ol:my-4 prose-li:my-1 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline [&>*:first-child]:mt-0 [&_h2+ul]:mt-0 [&_h3+ul]:mt-0", photoPage && "photo-page", related.length > 0 && "prose-headings:scroll-mt-16"]}>
+				<PortableText value={content} components={components} />
 			</div>
-		</section>
-	</div>
+		</div>
+	</Container>
 </Layout>
+
+<style is:global>
+	/* Photo pages: 2 columns on phones, 3 from md, 4 from lg, whatever the gallery block says */
+	.photo-page .emdash-gallery {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.5rem;
+	}
+	.photo-page .emdash-gallery img {
+		margin: 0;
+		border-radius: var(--radius-brand);
+	}
+	@media (width >= 48rem) {
+		.photo-page .emdash-gallery {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1rem;
+		}
+	}
+	@media (width >= 64rem) {
+		.photo-page .emdash-gallery {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+</style>

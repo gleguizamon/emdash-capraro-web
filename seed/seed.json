@@ -49,6 +49,32 @@
 					"searchable": true
 				},
 				{
+					"slug": "carousel",
+					"label": "Carrusel de fotos (arriba del texto)",
+					"type": "repeater",
+					"translatable": false,
+					"validation": {
+						"subFields": [
+							{
+								"slug": "photo",
+								"label": "Foto",
+								"type": "image"
+							}
+						]
+					}
+				},
+				{
+					"slug": "reading_width",
+					"label": "Ancho de lectura (vacío: artículo)",
+					"type": "select",
+					"translatable": false,
+					"validation": {
+						"options": [
+							"institucional"
+						]
+					}
+				},
+				{
 					"slug": "template",
 					"label": "Diseño",
 					"type": "select",

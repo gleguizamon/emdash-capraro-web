@@ -96,12 +96,12 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 >
 	{/* Portada */}
 	<section class="bg-gray-950 text-paper">
-		<div class:list={["mx-auto grid max-w-site lg:min-h-[620px]", photo && "lg:grid-cols-[1fr_minmax(0,560px)]"]}>
-			<div class="flex flex-col justify-between gap-12 px-gutter pt-10 pb-14 sm:pt-16 lg:pt-[88px] lg:pr-16 lg:pb-16">
+		<div class:list={["mx-auto grid box-content max-w-7xl lg:min-h-[620px] lg:px-20", photo && "lg:grid-cols-[1fr_minmax(0,560px)]"]}>
+			<div class="flex flex-col justify-between gap-12 px-5 sm:px-10 lg:pl-0 pt-10 pb-14 sm:pt-16 lg:pt-[88px] lg:pr-16 lg:pb-16">
 				<div class="flex flex-col gap-6">
 					<Breadcrumbs items={crumbs} tone="light" />
 					<h1 class="font-display text-display-2xl font-semibold text-white" data-hero-in style="--i: 1">{title}</h1>
-					{data.hero_lead && <p class="max-w-[736px] font-body text-lead text-gray-300" data-hero-in style="--i: 2">{data.hero_lead}</p>}
+					{data.hero_lead && <p class="max-w-3xl font-body text-lead text-gray-300" data-hero-in style="--i: 2">{data.hero_lead}</p>}
 				</div>
 				<div class="flex flex-col gap-6" data-hero-in style="--i: 3">
 					{data.next_edition && (
@@ -182,7 +182,7 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 						))}
 					</ul>
 				)}
-				{data.audience_text && <p class="max-w-[760px] font-body text-base leading-[1.6] text-gray-700">{data.audience_text}</p>}
+				{data.audience_text && <p class="max-w-3xl font-body text-base leading-[1.6] text-gray-700">{data.audience_text}</p>}
 			</div>
 		</Section>
 	)}
@@ -221,7 +221,7 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 	{data.institutions_title && (
 		<section class="bg-accent-soft" aria-labelledby="instituciones-t">
 			<Container class="flex flex-col gap-8 py-section-sm lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-				<div class="flex max-w-[760px] flex-col gap-2.5" data-reveal="fade-up">
+				<div class="flex max-w-3xl flex-col gap-2.5" data-reveal="fade-up">
 					<h2 id="instituciones-t" class="font-display text-title font-semibold text-gray-950">{data.institutions_title}</h2>
 					{data.institutions_text && <p class="font-body text-[17px] leading-[1.6] text-gray-800">{data.institutions_text}</p>}
 				</div>

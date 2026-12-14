@@ -121,7 +121,7 @@ const levelCss = levelFrames
 			<div aria-hidden="true" class="absolute inset-0 bg-linear-to-t from-gray-950/60 to-transparent to-80% lg:hidden"></div>
 			<div class="absolute inset-x-0 bottom-0 z-10">
 				<Container class="pb-10 sm:pb-12 lg:pb-14">
-					<div class="flex max-w-[760px] flex-col gap-5 sm:gap-6">
+					<div class="flex max-w-3xl flex-col gap-5 sm:gap-6">
 						<h1
 							id="home-titulo"
 							class="font-display text-[clamp(2.125rem,1.5rem+2.6vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-balance text-white lg:text-wrap"
@@ -130,7 +130,7 @@ const levelCss = levelFrames
 							{data.hero_heading}
 						</h1>
 						{data.hero_lead && (
-							<p class="max-w-[560px] font-body text-lead text-gray-100" data-hero-in style="--i: 1">
+							<p class="max-w-xl font-body text-lead text-gray-100" data-hero-in style="--i: 1">
 								{data.hero_lead}
 							</p>
 						)}
@@ -151,7 +151,7 @@ const levelCss = levelFrames
 				<Divider variant="accent" reveal />
 				<ScrollWords
 					text={data.history_phrase}
-					class="mx-auto max-w-[960px] text-balance font-display text-[clamp(2rem,1.55rem+2vw,3rem)] font-medium leading-[1.12] tracking-[-0.017em] text-gray-950"
+					class="mx-auto max-w-5xl text-balance font-display text-[clamp(2rem,1.55rem+2vw,3rem)] font-medium leading-[1.12] tracking-[-0.017em] text-gray-950"
 				/>
 				{data.history_link_label && links.history && (
 					<TextLink href={links.history} size={17} arrow={false} class="min-h-11 self-center">
@@ -175,7 +175,7 @@ const levelCss = levelFrames
 						<div class="flex flex-col gap-4 lg:gap-5">
 							<SectionTitle title={data.levels_title ?? ""} id="home-niveles" size="md" reveal />
 							{data.levels_lead && (
-								<p class="max-w-[560px] font-body text-lead text-gray-700" data-reveal="fade-up">
+								<p class="max-w-xl font-body text-lead text-gray-700" data-reveal="fade-up">
 									{data.levels_lead}
 								</p>
 							)}
@@ -189,7 +189,7 @@ const levelCss = levelFrames
 												{level.name}
 												{data.levels_link_label && <span class="sr-only">. {data.levels_link_label}</span>}
 											</span>
-											<span class="max-w-[520px] text-[15px] leading-[1.55] text-gray-700 lg:text-base">{level.description}</span>
+											<span class="max-w-xl text-[15px] leading-[1.55] text-gray-700 lg:text-base">{level.description}</span>
 										</span>
 										<span
 											aria-hidden="true"
