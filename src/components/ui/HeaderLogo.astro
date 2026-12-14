@@ -1,0 +1,22 @@
+---
+// Shield + school name of the header bar and of the open phone menu. On phones it has the footer's sizes.
+import shield from "../../assets/escudo.webp";
+import { t, type Locale } from "../../i18n/ui";
+
+interface Props {
+  homeHref: string;
+  siteName: string;
+  tagline?: string;
+  locale: Locale;
+}
+const { homeHref, siteName, tagline, locale } = Astro.props;
+---
+
+<a href={homeHref} class="flex min-w-0 items-center gap-4 no-underline sm:gap-5 lg:justify-center">
+	<img src={shield.src} alt="" width={shield.width} height={shield.height} fetchpriority="high" class="h-12 w-auto shrink-0 sm:h-14 lg:h-11 min-[85rem]:h-14" />
+	<span class="flex flex-col">
+		<span class="font-display text-[16px] font-bold uppercase leading-[1.15] tracking-[0.02em] text-gray-950 sm:text-[22px] lg:text-[14px] xl:text-[15px] min-[85rem]:text-[22px]">{siteName}</span>{" "}
+		{tagline && <span class="font-body text-[8px] font-semibold uppercase tracking-[0.24em] text-gray-600 sm:text-[10px] lg:whitespace-nowrap lg:text-[7px] lg:tracking-[0.2em] min-[85rem]:text-[10px] min-[85rem]:tracking-[0.24em]">{tagline}</span>}
+		<span class="sr-only">, {t(locale, "home")}</span>
+	</span>
+</a>
