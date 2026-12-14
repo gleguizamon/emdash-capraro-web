@@ -1,8 +1,8 @@
 ---
-// Generic page (every page without its own landing): breadcrumbs, centered title and the Portable Text
-// content in a reading column. A long page (TOC_MIN_ITEMS headings or more) gets the "En esta página"
-// index: a collapsed block above the text on phones, a sticky list in the right margin from xl.
-// Same design as the generic view of the Sanity frontend ([...slug].astro there).
+// Generic page (every page without its own landing), a reading layout: breadcrumbs and title aligned left
+// with the site header, a rule, and the Portable Text content in a reading column. A long page (TOC_MIN_ITEMS
+// headings or more) gets the "En esta página" index: a sticky list on the left from lg, a collapsed block
+// above the text below that. Its h2 headings are numbered like the index, unless the text numbers its own.
 import { getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -25,6 +25,7 @@ const locale = toLocale(Astro.currentLocale);
 const content = withHeadingIds(page.data.content);
 const toc = tocItems(content);
 const showToc = toc.length >= TOC_MIN_ITEMS;
+const numbered = showToc && !toc.some((item) => /^\s*\d/.test(item.text));
 
 // Meta description: the editor's one (SEO panel), else the excerpt, else the start of the text
 const firstText = content
@@ -63,20 +64,47 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 	content={{ collection: "pages", id: page.data.id, slug: page.data.slug }}
 	wide
 >
-	<Container as="header" class="flex flex-col gap-6 pt-10 sm:pt-16 lg:gap-7 lg:pt-[88px]">
-		<Breadcrumbs items={crumbs} />
-		<h1 class="mx-auto mt-2 max-w-3xl text-center font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl">{page.data.title}</h1>
+	<Container as="header" class="pt-10 sm:pt-14 lg:pt-16">
+		<div class="flex flex-col gap-6 border-b border-gray-200 pb-10 sm:pb-14">
+			<Breadcrumbs items={crumbs} />
+			<h1 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl lg:text-6xl">{page.data.title}</h1>
+		</div>
 	</Container>
-	{showToc && <PageToc items={toc} variant="inline" />}
-	<div class="relative [&>section]:relative [&>section]:z-10">
-		{showToc && <PageToc items={toc} variant="aside" />}
-		<section class="px-4 py-10 sm:px-6 sm:py-14">
-			<div class="mx-auto max-w-3xl">
-				{/* Links use the accent ink color, never blue */}
-				<div class="prose prose-lg max-w-none prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline">
-					<PortableText value={content} components={components} />
+	<Container class:list={["py-10 sm:py-14", showToc && "lg:grid lg:grid-cols-[16rem_minmax(0,48rem)] lg:gap-16"]}>
+		{showToc && <PageToc items={toc} variant="aside" numbered={numbered} />}
+		<div class="max-w-3xl">
+			{showToc && (
+				<div class="mb-8 lg:hidden">
+					<PageToc items={toc} variant="inline" numbered={numbered} />
 				</div>
+			)}
+			{/* Links use the accent ink color, never blue */}
+			<div
+				class:list={[
+					"prose prose-lg max-w-none prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline [&>*:first-child]:mt-0",
+					numbered && "numbered",
+				]}
+			>
+				<PortableText value={content} components={components} />
 			</div>
-		</section>
-	</div>
+		</div>
+	</Container>
 </Layout>
+
+<style is:global>
+	/* Section numbers of a long page, the same as in its index (only headings with an anchor, i.e. with text) */
+	.numbered {
+		counter-reset: section;
+	}
+	.numbered h2[id] {
+		counter-increment: section;
+	}
+	.numbered h2[id]::before {
+		content: counter(section);
+		margin-right: 0.75em;
+		font-size: 0.6em;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-gray-600);
+	}
+</style>
