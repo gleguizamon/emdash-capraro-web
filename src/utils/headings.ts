@@ -1,17 +1,7 @@
-// Table of contents of a generic page: the headings (h2, h3) of its Portable Text content.
-// withHeadingIds() gives every heading a clean anchor id (the slug of its text, with -2, -3 only when two
-// headings of the page share it) and stores it as `anchorId`; the heading renderer uses that id and
-// tocItems() reads the same one, so index and headings always agree.
+// Anchors of the headings of a generic page. withHeadingIds() gives every heading (h2, h3) of its Portable Text
+// content a clean anchor id (the slug of its text, with -2, -3 only when two headings of the page share it) and
+// stores it as `anchorId`, which the heading renderer uses: a section can be linked to.
 import type { PortableTextBlock } from "emdash";
-
-export interface TocItem {
-  id: string;
-  text: string;
-  level: 2 | 3;
-}
-
-/** A page gets an index only when it has at least this many headings */
-export const TOC_MIN_ITEMS = 4;
 
 /** ids already used by the layout (skip link target) */
 const RESERVED = ["contenido"];
@@ -60,14 +50,4 @@ export function withHeadingIds(content: PortableTextBlock[] | null | undefined):
     const style = n.style === "h3" && !seenH2 ? "h2" : n.style;
     return isHeading(n) ? ({ ...node, style, anchorId: unique(blockText(n)) } as PortableTextBlock) : node;
   });
-}
-
-/** Index entries of content already processed by withHeadingIds() */
-export function tocItems(content: PortableTextBlock[]): TocItem[] {
-  const items: TocItem[] = [];
-  for (const node of content) {
-    const n = node as HeadingNode;
-    if (isHeading(n) && n.anchorId) items.push({ id: n.anchorId, text: blockText(n), level: n.style === "h2" ? 2 : 3 });
-  }
-  return items;
 }
