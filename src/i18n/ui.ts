@@ -15,6 +15,7 @@ const ui = {
 	es: {
 		"crumbs.label": "Migas de pan",
 		"crumbs.home": "Inicio",
+		"toc.title": "En esta página",
 		"form.choose": "Elegí una opción",
 		"form.firstName": "Nombre",
 		"form.lastName": "Apellido",
@@ -56,6 +57,7 @@ const ui = {
 	en: {
 		"crumbs.label": "Breadcrumbs",
 		"crumbs.home": "Home",
+		"toc.title": "On this page",
 		"form.choose": "Choose an option",
 		"form.firstName": "First name",
 		"form.lastName": "Last name",
@@ -97,6 +99,7 @@ const ui = {
 	de: {
 		"crumbs.label": "Brotkrumen",
 		"crumbs.home": "Startseite",
+		"toc.title": "Auf dieser Seite",
 		"form.choose": "Bitte auswählen",
 		"form.firstName": "Vorname",
 		"form.lastName": "Nachname",
