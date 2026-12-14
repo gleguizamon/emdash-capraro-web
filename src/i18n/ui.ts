@@ -40,7 +40,7 @@ const ui = {
 		"promo.closeSr": "la promoción {year}",
 		"promo.count": "{n} egresados",
 		"promo.photoAlt": "Foto de la promoción {year}",
-		"skip": "Saltar al contenido",
+		"skip": "Ir al contenido principal",
 		"nav.top": "Idioma y accesos rápidos",
 		"nav.main": "Principal",
 		"nav.mainSheet": "Principal (menú)",
