@@ -318,6 +318,36 @@
 					}
 				},
 				{
+					"slug": "universities_title",
+					"label": "Universidades: título",
+					"type": "string"
+				},
+				{
+					"slug": "universities",
+					"label": "Universidades: logos",
+					"type": "repeater",
+					"translatable": false,
+					"validation": {
+						"subFields": [
+							{
+								"slug": "name",
+								"label": "Nombre",
+								"type": "string"
+							},
+							{
+								"slug": "url",
+								"label": "Dirección del sitio",
+								"type": "url"
+							},
+							{
+								"slug": "logo",
+								"label": "Logo",
+								"type": "image"
+							}
+						]
+					}
+				},
+				{
 					"slug": "team_title",
 					"label": "Equipo: título",
 					"type": "string"
