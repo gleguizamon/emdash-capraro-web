@@ -16,7 +16,7 @@ interface Props {
 const { items, variant, belowBar = false } = Astro.props;
 const title = t(Astro.currentLocale, "toc.title");
 const grouped = items.some((item) => item.level === 3) && items.some((item) => item.level === 2);
-const base = "block py-1.5 text-[15px] leading-snug underline-offset-4 hover:text-gray-950 hover:underline";
+const base = "block py-1 text-[14px] leading-snug underline-offset-4 hover:text-gray-950 hover:underline";
 const linkClass = (level: 2 | 3) => [
   base,
   !grouped ? "text-gray-700" : level === 2 ? "font-semibold text-gray-950" : "border-l border-gray-300 pl-3 text-gray-600",

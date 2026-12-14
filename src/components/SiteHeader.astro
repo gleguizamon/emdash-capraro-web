@@ -36,7 +36,7 @@ const linkClass =
 ---
 
 <nav aria-label={t(locale, "nav.top")} class="bg-gray-950">
-	<div class="mx-auto flex h-[38px] max-w-site items-center justify-between gap-4 px-gutter font-body text-[13px]">
+	<div class="mx-auto flex h-[38px] box-content max-w-7xl items-center justify-between gap-4 px-5 sm:px-10 lg:px-20 font-body text-[13px]">
 		<p class="hidden truncate text-gray-300 md:block">{addressLine}</p>
 		<ul class="ml-auto flex items-center gap-5 font-semibold text-gray-200 max-md:w-full max-md:[&>li:nth-child(2)]:ml-auto sm:gap-6">
 			<li>
@@ -74,7 +74,7 @@ const linkClass =
 </nav>
 
 <header class="sticky top-0 z-40 border-b border-gray-200 bg-paper">
-	<nav aria-label={t(locale, "nav.main")} class="mx-auto flex h-20 max-w-site items-center justify-between gap-6 px-gutter lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-3 min-[85rem]:gap-6">
+	<nav aria-label={t(locale, "nav.main")} class="mx-auto flex h-20 box-content max-w-7xl items-center justify-between gap-6 px-5 sm:px-10 lg:px-20 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-3 min-[85rem]:gap-6">
 		<ul class="hidden items-center gap-4 lg:flex min-[85rem]:gap-8">
 			{menus.left.map((l) => (
 				<li><a href={l.url} target={l.target} aria-current={current(l)} class={linkClass}>{l.label}</a></li>
@@ -124,7 +124,7 @@ const linkClass =
 		aria-label={t(locale, "menu.open")}
 		class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-paper p-0 text-gray-950 open:flex open:flex-col lg:hidden"
 	>
-		<div class="flex h-20 shrink-0 items-center justify-between border-b border-gray-200 px-gutter">
+		<div class="flex h-20 shrink-0 items-center justify-between border-b border-gray-200 px-5 sm:px-10 lg:px-20">
 			<span class="font-display text-[21px] font-bold leading-tight sm:text-[25px]">{siteName}</span>
 			<button
 				type="button"
@@ -136,7 +136,7 @@ const linkClass =
 				{t(locale, "menu.close")}
 			</button>
 		</div>
-		<nav aria-label={t(locale, "nav.mainSheet")} class="flex flex-1 flex-col gap-8 px-gutter py-8">
+		<nav aria-label={t(locale, "nav.mainSheet")} class="flex flex-1 flex-col gap-8 px-5 sm:px-10 lg:px-20 py-8">
 			<ul class="flex flex-col">
 				{navLinks.map((l) => (
 					<li class="border-b border-gray-200">

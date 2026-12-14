@@ -49,6 +49,21 @@
 					"searchable": true
 				},
 				{
+					"slug": "carousel",
+					"label": "Carrusel de fotos (arriba del texto)",
+					"type": "repeater",
+					"translatable": false,
+					"validation": {
+						"subFields": [
+							{
+								"slug": "photo",
+								"label": "Foto",
+								"type": "image"
+							}
+						]
+					}
+				},
+				{
 					"slug": "template",
 					"label": "Diseño",
 					"type": "select",

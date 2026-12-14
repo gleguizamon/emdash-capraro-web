@@ -1,8 +1,10 @@
 ---
 // Bar under the header: 60px, paper, gray-200 bottom rule, sticky. Institucional and Nivel use it for in-page
 // anchors (#propuesta; give each target section that id), reading pages for the pages of their group
-// (utils/related.ts), the current one marked. Scrolls horizontally on phones; long lists wrap from lg.
+// (utils/related.ts), the current one marked. Always one line: when it does not fit, it scrolls sideways and
+// shows a fade with an arrow button on each side that has more (the script below; swiping works without it).
 import Container from "./Container.astro";
+import Icon from "./Icon.astro";
 import { t } from "../../i18n/ui";
 
 interface Props {
@@ -12,17 +14,54 @@ interface Props {
 const { items = [], label = t(Astro.currentLocale, "toc.title") } = Astro.props;
 // A long list needs the whole width: its visible label only shows on very wide screens
 const long = items.length > 6;
+const arrow = "absolute inset-y-0 z-10 flex w-14 items-center from-paper from-55% to-transparent text-gray-950";
 ---
 
-<nav aria-label={label} class="sticky top-20 z-30 border-b border-gray-200 bg-paper/95 backdrop-blur-sm">
-  <Container class:list={["flex h-[60px] items-center gap-6 overflow-x-auto lg:h-auto lg:min-h-[60px] lg:overflow-visible", !long && "sm:gap-9"]}>
-    <span aria-hidden="true" class:list={["hidden shrink-0 font-body text-[13px] font-semibold text-gray-600", long ? "2xl:block" : "sm:block"]}>{label}</span>
-    <ul class:list={["flex items-center gap-6 lg:flex-wrap lg:gap-y-0", !long && "sm:gap-9"]}>
-      {items.map((item) => (
-        <li class="shrink-0">
-          <a href={item.href} aria-current={item.current ? "page" : undefined} class="block py-2 font-body text-[15px] font-semibold whitespace-nowrap text-gray-700 hover:text-gray-950 aria-[current=page]:text-accent-ink">{item.label}</a>
-        </li>
-      ))}
-    </ul>
+<nav aria-label={label} data-subnav class="sticky top-20 z-30 border-b border-gray-200 bg-paper/95 backdrop-blur-sm">
+  <Container>
+    <div class="relative">
+    <button type="button" data-step="-1" hidden aria-hidden="true" tabindex="-1" class:list={[arrow, "left-0 justify-start bg-linear-to-r"]}>
+      <Icon name="caret-left" size={18} />
+    </button>
+    <div data-scroller class="flex h-[60px] items-center gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden">
+      <span aria-hidden="true" class:list={["hidden shrink-0 font-body text-[13px] font-semibold text-gray-600", long ? "2xl:block" : "sm:block"]}>{label}</span>
+      <ul class="flex items-center gap-6">
+        {items.map((item) => (
+          <li class="shrink-0">
+            <a href={item.href} aria-current={item.current ? "page" : undefined} class="block py-2 font-body text-[15px] font-semibold whitespace-nowrap text-gray-700 hover:text-gray-950 aria-[current=page]:text-accent-ink">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <button type="button" data-step="1" hidden aria-hidden="true" tabindex="-1" class:list={[arrow, "right-0 justify-end bg-linear-to-l"]}>
+      <Icon name="caret-right" size={18} />
+    </button>
+    </div>
   </Container>
 </nav>
+
+<script>
+  // Arrows of the bar: each one shows while there is more to scroll on its side
+  for (const nav of document.querySelectorAll<HTMLElement>("[data-subnav]")) {
+    const scroller = nav.querySelector<HTMLElement>("[data-scroller]")!;
+    const [prev, next] = nav.querySelectorAll<HTMLButtonElement>("[data-step]");
+    const update = () => {
+      const end = scroller.scrollWidth - scroller.clientWidth;
+      for (const [button, show] of [[prev, scroller.scrollLeft > 4], [next, scroller.scrollLeft < end - 4]] as const) {
+        button.hidden = !show;
+      }
+    };
+    for (const button of [prev, next]) {
+      button.addEventListener("click", () => scroller.scrollBy({ left: Number(button.dataset.step) * scroller.clientWidth * 0.7 }));
+    }
+    // The current page starts in view
+    const current = scroller.querySelector<HTMLElement>("[aria-current=page]");
+    if (current) {
+      const offset = current.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
+      scroller.scrollTo({ left: offset - (scroller.clientWidth - current.clientWidth) / 2, behavior: "instant" });
+    }
+    scroller.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(scroller);
+    update();
+  }
+</script>

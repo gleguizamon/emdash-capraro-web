@@ -96,8 +96,8 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 >
 	{/* Portada */}
 	<section class="bg-gray-950 text-paper">
-		<div class:list={["mx-auto grid max-w-site lg:min-h-[620px]", photo && "lg:grid-cols-[1fr_minmax(0,560px)]"]}>
-			<div class="flex flex-col justify-between gap-12 px-gutter pt-10 pb-14 sm:pt-16 lg:pt-[88px] lg:pr-16 lg:pb-16">
+		<div class:list={["mx-auto grid box-content max-w-7xl lg:min-h-[620px] lg:px-20", photo && "lg:grid-cols-[1fr_minmax(0,560px)]"]}>
+			<div class="flex flex-col justify-between gap-12 px-5 sm:px-10 lg:pl-0 pt-10 pb-14 sm:pt-16 lg:pt-[88px] lg:pr-16 lg:pb-16">
 				<div class="flex flex-col gap-6">
 					<Breadcrumbs items={crumbs} tone="light" />
 					<h1 class="font-display text-display-2xl font-semibold text-white" data-hero-in style="--i: 1">{title}</h1>

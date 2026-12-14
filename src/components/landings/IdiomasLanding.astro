@@ -194,13 +194,13 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 	{/* III. Intercambio estudiantil */}
 	{data.exchange_title && (
 		<Section tone="dark" space="none" contained={false} aria-labelledby="intercambio-t">
-			<div class:list={["mx-auto grid max-w-site", photo && "lg:grid-cols-[43fr_57fr]"]}>
+			<div class:list={["mx-auto grid box-content max-w-7xl lg:px-20", photo && "lg:grid-cols-[43fr_57fr]"]}>
 				{photo && (
 					<div class="h-[300px] sm:h-[420px] lg:h-auto lg:min-h-[620px]">
 						<PhotoFrame image={photo} fill frame="square" parallax sizes="(min-width: 1024px) 43vw, 100vw" />
 					</div>
 				)}
-				<div class="flex flex-col justify-center gap-6 px-5 py-16 sm:px-10 lg:px-20 lg:py-[88px]" data-reveal>
+				<div class="flex flex-col justify-center gap-6 px-5 py-16 sm:px-10 lg:pr-0 lg:pl-16 lg:py-[88px]" data-reveal>
 					<Eyebrow tone="accent">{data.exchange_eyebrow ? `III. ${data.exchange_eyebrow}` : "III."}</Eyebrow>
 					<h2 id="intercambio-t" class="font-display text-[36px] leading-[1.05] font-semibold tracking-[-0.017em] text-balance text-white sm:text-[44px] lg:text-5xl">
 						{data.exchange_title}

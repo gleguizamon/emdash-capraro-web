@@ -113,8 +113,8 @@ const anchor = "scroll-mt-[60px]";
 
 <Layout title={page.data.title} description={pageDescription(page)} content={{ collection: "pages", id: page.data.id, slug: page.data.slug }} wide>
 	{/* Portada: text on paper (left) + photo (right, full height) */}
-	<header class:list={["mx-auto grid w-full max-w-site lg:min-h-[600px]", heroPhoto && "lg:grid-cols-[minmax(0,800fr)_minmax(0,640fr)]"]}>
-		<div class="flex flex-col gap-10 px-gutter pt-10 pb-12 sm:pt-16 lg:justify-between lg:pt-[88px] lg:pr-16 lg:pb-[72px]">
+	<header class:list={["mx-auto grid box-content max-w-7xl lg:min-h-[600px] lg:px-20", heroPhoto && "lg:grid-cols-[minmax(0,800fr)_minmax(0,640fr)]"]}>
+		<div class="flex flex-col gap-10 px-5 sm:px-10 lg:pl-0 pt-10 pb-12 sm:pt-16 lg:justify-between lg:pt-[88px] lg:pr-16 lg:pb-[72px]">
 			<div class="flex flex-col gap-6 lg:gap-7">
 				<Breadcrumbs items={crumbs} />
 				<h1 class="max-w-[656px] font-display text-display-lg font-semibold text-balance text-gray-950 lg:text-wrap" data-hero-in style="--i: 0">

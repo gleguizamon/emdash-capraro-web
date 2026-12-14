@@ -14,6 +14,9 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 const ui = {
 	es: {
 		"crumbs.label": "Migas de pan",
+		"carousel.label": "Fotos",
+		"carousel.prev": "Foto anterior",
+		"carousel.next": "Foto siguiente",
 		"related.label": "En esta sección",
 		"crumbs.home": "Inicio",
 		"toc.title": "En esta página",
@@ -57,6 +60,9 @@ const ui = {
 	},
 	en: {
 		"crumbs.label": "Breadcrumbs",
+		"carousel.label": "Photos",
+		"carousel.prev": "Previous photo",
+		"carousel.next": "Next photo",
 		"related.label": "In this section",
 		"crumbs.home": "Home",
 		"toc.title": "On this page",
@@ -100,6 +106,9 @@ const ui = {
 	},
 	de: {
 		"crumbs.label": "Brotkrumen",
+		"carousel.label": "Fotos",
+		"carousel.prev": "Vorheriges Foto",
+		"carousel.next": "Nächstes Foto",
 		"related.label": "In diesem Bereich",
 		"crumbs.home": "Startseite",
 		"toc.title": "Auf dieser Seite",

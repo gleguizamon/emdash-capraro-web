@@ -8,6 +8,7 @@ import { PortableText } from "emdash/ui";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "./ui/Breadcrumbs.astro";
+import Carousel from "./ui/Carousel.astro";
 import Container from "./ui/Container.astro";
 import PageToc from "./ui/PageToc.astro";
 import SubNav from "./ui/SubNav.astro";
@@ -17,6 +18,7 @@ import { t, toLocale } from "../i18n/ui";
 import { TOC_MIN_ITEMS, blockText, tocItems, withHeadingIds } from "../utils/toc";
 import { HOME_SLUG, loadPage, spanishSlug, type LoadedPage } from "../utils/pages";
 import { relatedLinks } from "../utils/related";
+import type { ImageValue } from "../utils/media";
 
 interface Props {
 	page: LoadedPage;
@@ -55,6 +57,9 @@ const crumbs = [
 	{ label: page.data.title },
 ];
 const esSlug = await spanishSlug(page, locale);
+const photos = (((page.data as { carousel?: { photo?: ImageValue }[] }).carousel ?? []).map((item) => item.photo).filter(Boolean)) as ImageValue[];
+// Long pages with an index get the wider frame; short ones are read like an article
+const width = showToc ? "5xl" : "3xl";
 const related = esSlug ? await relatedLinks(esSlug, locale) : [];
 const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: PortableHeading }, mark: { link: PortableLink } };
 ---
@@ -68,22 +73,23 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 	wide
 >
 	{related.length > 0 && <SubNav items={related} label={t(locale, "related.label")} />}
-	<Container as="header" class="pt-10 sm:pt-14 lg:pt-16">
-		<div class="flex flex-col gap-6 border-b border-gray-200 pb-10 sm:pb-14">
+	<Container as="header" width={width} class="pt-8 lg:pt-10">
+		<div class="flex flex-col gap-4 border-b border-gray-200 pb-8">
 			<Breadcrumbs items={crumbs} />
-			<h1 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl lg:text-6xl">{page.data.title}</h1>
+			<h1 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl">{page.data.title}</h1>
 		</div>
 	</Container>
-	<Container class:list={["py-10 sm:py-14", showToc && "lg:grid lg:grid-cols-[16rem_minmax(0,48rem)] lg:gap-16"]}>
+	<Container width={width} class:list={["py-10", showToc && "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12"]}>
 		{showToc && <PageToc items={toc} variant="aside" belowBar={related.length > 0} />}
-		<div class="max-w-3xl">
+		<div class="min-w-0">
 			{showToc && (
 				<div class="mb-8 lg:hidden">
 					<PageToc items={toc} variant="inline" />
 				</div>
 			)}
+			{photos.length > 0 && <Carousel photos={photos} />}
 			{/* Links use the accent ink color, never blue */}
-			<div class:list={["prose prose-lg max-w-none prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline [&>*:first-child]:mt-0", related.length > 0 && "prose-headings:scroll-mt-16"]}>
+			<div class:list={["prose max-w-none leading-7 prose-headings:text-gray-950 prose-h2:mt-10 prose-h2:mb-3 prose-h2:text-2xl prose-h3:mt-7 prose-h3:mb-2 prose-h3:text-lg prose-p:my-4 prose-p:text-gray-800 prose-ul:my-4 prose-ol:my-4 prose-li:my-1 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline [&>*:first-child]:mt-0 [&_h2+ul]:mt-0 [&_h3+ul]:mt-0", related.length > 0 && "prose-headings:scroll-mt-16"]}>
 				<PortableText value={content} components={components} />
 			</div>
 		</div>
