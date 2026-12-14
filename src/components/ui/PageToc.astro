@@ -1,7 +1,8 @@
 ---
 // "En esta página": index of the headings of a long generic page. No JavaScript: plain anchor links.
 // Phones and tablets: a collapsed <details> above the text. From lg: a sticky list in the left column.
-// The h3 entries are indented under their h2.
+// When the text has subsections, its sections (h2) are bold and set apart, and the h3 entries go gray under
+// them along a thin line.
 import type { TocItem } from "../../utils/toc";
 import { t } from "../../i18n/ui";
 
@@ -12,6 +13,13 @@ interface Props {
 }
 const { items, variant } = Astro.props;
 const title = t(Astro.currentLocale, "toc.title");
+const grouped = items.some((item) => item.level === 3) && items.some((item) => item.level === 2);
+const base = "block py-1.5 text-[15px] leading-snug underline-offset-4 hover:text-gray-950 hover:underline";
+const linkClass = (level: 2 | 3) => [
+  base,
+  !grouped ? "text-gray-700" : level === 2 ? "font-semibold text-gray-950" : "border-l border-gray-300 pl-3 text-gray-600",
+];
+const itemClass = (level: 2 | 3, i: number) => (grouped && level === 2 && i > 0 ? "mt-3" : "");
 ---
 
 {variant === "inline" ? (
@@ -21,11 +29,9 @@ const title = t(Astro.currentLocale, "toc.title");
     </summary>
     <nav aria-label={title} class="border-t border-gray-200 px-4 py-2">
       <ul>
-        {items.map((item) => (
-          <li>
-            <a href={`#${item.id}`} class="block py-1.5 text-[15px] leading-snug text-gray-700 underline-offset-4 hover:text-gray-950 hover:underline">
-              <span class={item.level === 3 ? "pl-3" : ""}>{item.text}</span>
-            </a>
+        {items.map((item, i) => (
+          <li class={itemClass(item.level, i)}>
+            <a href={`#${item.id}`} class:list={linkClass(item.level)}>{item.text}</a>
           </li>
         ))}
       </ul>
@@ -36,11 +42,9 @@ const title = t(Astro.currentLocale, "toc.title");
     <nav aria-label={title} class="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pb-4">
       <p class="mb-3 font-body text-[12px] font-semibold uppercase tracking-[0.14em] text-gray-600">{title}</p>
       <ul>
-        {items.map((item) => (
-          <li>
-            <a href={`#${item.id}`} class="block py-1.5 text-[15px] leading-snug text-gray-700 underline-offset-4 hover:text-gray-950 hover:underline">
-              <span class={item.level === 3 ? "pl-3" : ""}>{item.text}</span>
-            </a>
+        {items.map((item, i) => (
+          <li class={itemClass(item.level, i)}>
+            <a href={`#${item.id}`} class:list={linkClass(item.level)}>{item.text}</a>
           </li>
         ))}
       </ul>
