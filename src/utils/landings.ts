@@ -8,7 +8,7 @@ import type { ImageValue } from "./media";
 import { localizeHref } from "./links";
 
 /** template value of a page -> collection of its landing data. Every landing entry has the slug of the
- * Spanish page it belongs to (inicio, institucional, propuesta-pedagogica-nivel-inicial...), in every locale:
+ * Spanish page it belongs to (inicio, institucional, nivel-inicial...), in every locale:
  * the code never hardcodes an entry slug, and renaming a page means renaming its landing entry too. */
 export const LANDINGS: Record<string, { collection: string }> = {
 	home: { collection: "landing_home" },
