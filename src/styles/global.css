@@ -160,6 +160,7 @@ a {
    data-reveal="fade"       fade in only
    data-reveal="fade-left"  fade in from the left (x -32px);  "fade-right": from the right (x +32px)
    data-reveal="scale"      photo settles from 1.06 to 1 and fades in (use on the image wrapper)
+   data-reveal="blur"       comes into focus from above (logo clouds)
    data-reveal="line"       a rule draws itself from the left (scaleX 0 -> 1). For dividers / filetes
    data-reveal="words"      words go from mid gray to dark while scrolling. Use <ScrollWords>, which
                             splits the text into [data-word] spans with --p (0..1) set
@@ -208,6 +209,13 @@ a {
   from {
     opacity: 0;
     transform: scale(1.06);
+  }
+}
+@keyframes reveal-blur {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+    filter: blur(10px);
   }
 }
 @keyframes reveal-line {
@@ -281,6 +289,10 @@ a {
     [data-reveal="scale"],
     [data-reveal-stagger] > [data-reveal="scale"] {
       animation-name: reveal-scale;
+    }
+    [data-reveal="blur"],
+    [data-reveal-stagger] > [data-reveal="blur"] {
+      animation-name: reveal-blur;
     }
     [data-reveal="line"],
     [data-reveal-stagger] > [data-reveal="line"] {

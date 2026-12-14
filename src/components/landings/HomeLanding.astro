@@ -44,6 +44,8 @@ export interface HomeData {
 	quick_links?: { title?: string; icon?: IconName; href?: string }[];
 	certifications_title?: string;
 	certifications?: { name?: string; url?: string; logo?: ImageValue }[];
+	universities_title?: string;
+	universities?: { name?: string; url?: string; logo?: ImageValue }[];
 	team_title?: string;
 	team_cta_label?: string;
 	team_cta_href?: string;
@@ -73,6 +75,7 @@ const quickLinks = await Promise.all(
 );
 const certifications = data.certifications ?? [];
 const logos = certifications.filter((c) => hasImage(c.logo));
+const universities = (data.universities ?? []).filter((u) => hasImage(u.logo));
 
 const heroImage = hasImage(data.hero_photo) ? data.hero_photo : null;
 const heroVideo = fileUrl(data.hero_video);
@@ -281,6 +284,30 @@ const levelCss = levelFrames
 									{item.name}
 								</li>
 							))}
+				</ul>
+			</Container>
+		</section>
+	)}
+
+	{/* Convenios con universidades: an open logo cloud, five per row; each logo comes into focus on scroll */}
+	{universities.length > 0 && (
+		<section aria-labelledby="home-universidades">
+			<Container class="pb-12 sm:pb-14 lg:pb-16">
+				<h2 id="home-universidades" class="text-center font-display text-2xl font-semibold tracking-tight text-balance text-gray-950" data-reveal="fade-up">
+					{data.universities_title}
+				</h2>
+				<ul class="mt-8 flex flex-wrap items-center justify-center gap-y-6 lg:mt-10" data-reveal-stagger>
+					{universities.map((item) => (
+						<li class="flex h-16 w-1/2 items-center justify-center px-4 sm:w-1/3 lg:w-1/5" data-reveal="blur">
+							{item.url ? (
+								<a href={item.url} rel="noopener noreferrer" class="flex min-h-11 items-center opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100">
+									<Image image={item.logo} alt={item.name ?? item.logo?.alt} height={item.logo?.height} width={item.logo?.width} placeholder={false} class="h-auto max-h-14 w-auto max-w-full" />
+								</a>
+							) : (
+								<Image image={item.logo} alt={item.name ?? item.logo?.alt} height={item.logo?.height} width={item.logo?.width} placeholder={false} class="h-auto max-h-14 w-auto max-w-full opacity-80" />
+							)}
+						</li>
+					))}
 				</ul>
 			</Container>
 		</section>
