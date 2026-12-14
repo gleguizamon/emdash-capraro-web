@@ -1,18 +1,22 @@
 ---
 // Generic page (every page without its own landing), a reading layout: breadcrumbs and title aligned left
-// with the site header, a rule, and the Portable Text content in a reading column. The headings of the text are
-// its sections: there is no table of contents.
+// with the site header, a rule, and the Portable Text content in a reading column. A long page (TOC_MIN_ITEMS
+// headings or more) gets the "En esta página" index: a sticky list on the left from lg, a collapsed block
+// above the text below that.
 import { getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "./ui/Breadcrumbs.astro";
 import Container from "./ui/Container.astro";
+import PageToc from "./ui/PageToc.astro";
+import RelatedTabs from "./ui/RelatedTabs.astro";
 import PortableHeading from "./portable/PortableHeading.astro";
 import PortableLink from "./portable/PortableLink.astro";
 import { t, toLocale } from "../i18n/ui";
-import { blockText, withHeadingIds } from "../utils/headings";
-import { HOME_SLUG, loadPage, type LoadedPage } from "../utils/pages";
+import { TOC_MIN_ITEMS, blockText, tocItems, withHeadingIds } from "../utils/toc";
+import { HOME_SLUG, loadPage, spanishSlug, type LoadedPage } from "../utils/pages";
+import { relatedLinks } from "../utils/related";
 
 interface Props {
 	page: LoadedPage;
@@ -21,6 +25,8 @@ interface Props {
 const { page } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const content = withHeadingIds(page.data.content);
+const toc = tocItems(content);
+const showToc = toc.length >= TOC_MIN_ITEMS;
 
 // Meta description: the editor's one (SEO panel), else the excerpt, else the start of the text
 const firstText = content
@@ -48,6 +54,8 @@ const crumbs = [
 	...parents.flatMap((p) => (p ? [{ label: p.page.data.title, href: getRelativeLocaleUrl(locale, `/${p.page.id}`).replace(/\/$/, "") }] : [])),
 	{ label: page.data.title },
 ];
+const esSlug = await spanishSlug(page, locale);
+const related = esSlug ? await relatedLinks(esSlug, locale) : [];
 const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: PortableHeading }, mark: { link: PortableLink } };
 ---
 
@@ -61,14 +69,23 @@ const components = { block: { h1: PortableHeading, h2: PortableHeading, h3: Port
 >
 	<Container as="header" class="pt-10 sm:pt-14 lg:pt-16">
 		<div class="flex flex-col gap-6 border-b border-gray-200 pb-10 sm:pb-14">
+			{related.length > 0 && <RelatedTabs links={related} />}
 			<Breadcrumbs items={crumbs} />
 			<h1 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance text-gray-950 sm:text-5xl lg:text-6xl">{page.data.title}</h1>
 		</div>
 	</Container>
-	<Container class="py-10 sm:py-14">
-		{/* Links use the accent ink color, never blue */}
-		<div class="prose prose-lg max-w-3xl prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline [&>*:first-child]:mt-0">
-			<PortableText value={content} components={components} />
+	<Container class:list={["py-10 sm:py-14", showToc && "lg:grid lg:grid-cols-[16rem_minmax(0,48rem)] lg:gap-16"]}>
+		{showToc && <PageToc items={toc} variant="aside" />}
+		<div class="max-w-3xl">
+			{showToc && (
+				<div class="mb-8 lg:hidden">
+					<PageToc items={toc} variant="inline" />
+				</div>
+			)}
+			{/* Links use the accent ink color, never blue */}
+			<div class="prose prose-lg max-w-none prose-headings:text-gray-950 prose-p:text-gray-800 prose-li:text-gray-800 prose-a:text-accent-ink prose-a:underline [&>*:first-child]:mt-0">
+				<PortableText value={content} components={components} />
+			</div>
 		</div>
 	</Container>
 </Layout>

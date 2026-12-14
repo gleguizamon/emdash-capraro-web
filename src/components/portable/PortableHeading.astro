@@ -1,5 +1,5 @@
 ---
-// Headings of the page text. h2 / h3 carry their anchor id (set by withHeadingIds in utils/headings.ts);
+// Headings of the page text. h2 / h3 carry their anchor id (set by withHeadingIds in utils/toc.ts);
 // scroll-padding-top in global.css keeps them clear of the sticky header when the index jumps here.
 // An h1 inside the text (WordPress imports) is rendered as h2: the page title is the only h1.
 const { node } = Astro.props as { node: { style: "h1" | "h2" | "h3"; anchorId?: string } };

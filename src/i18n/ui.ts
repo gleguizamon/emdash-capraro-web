@@ -14,6 +14,7 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 const ui = {
 	es: {
 		"crumbs.label": "Migas de pan",
+		"related.label": "Páginas relacionadas",
 		"crumbs.home": "Inicio",
 		"toc.title": "En esta página",
 		"form.choose": "Elegí una opción",
@@ -56,6 +57,7 @@ const ui = {
 	},
 	en: {
 		"crumbs.label": "Breadcrumbs",
+		"related.label": "Related pages",
 		"crumbs.home": "Home",
 		"toc.title": "On this page",
 		"form.choose": "Choose an option",
@@ -98,6 +100,7 @@ const ui = {
 	},
 	de: {
 		"crumbs.label": "Brotkrumen",
+		"related.label": "Verwandte Seiten",
 		"crumbs.home": "Startseite",
 		"toc.title": "Auf dieser Seite",
 		"form.choose": "Bitte auswählen",

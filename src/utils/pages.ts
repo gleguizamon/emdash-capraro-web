@@ -31,7 +31,7 @@ export async function loadHome(locale: Locale) {
 }
 
 /** Slug of the Spanish version of a page (its translation group): the slug of its landing entry */
-async function spanishSlug(page: LoadedPage, locale: Locale): Promise<string | undefined> {
+export async function spanishSlug(page: LoadedPage, locale: Locale): Promise<string | undefined> {
 	if (locale === "es") return page.id;
 	const { translations } = await getTranslations("pages", page.data.id);
 	return translations?.find((x) => x.locale === "es")?.slug ?? undefined;
