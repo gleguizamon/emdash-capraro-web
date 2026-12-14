@@ -1,7 +1,8 @@
 ---
-// Photo carousel at the top of a reading page (the "carousel" field of the page). One photo at a time in a 3:2
-// frame, never cropped. Swipe or scroll works without JavaScript (CSS scroll snap); the script adds the
-// previous / next buttons and the "2 / 5" counter. It never moves on its own.
+// Photo carousel at the top of a reading page (the "carousel" field of the page). With several photos the frame
+// is 2:1 (most school photos) and every photo fills it; a single photo keeps its own proportion. Swipe or scroll
+// works without JavaScript (CSS scroll snap); the script adds the previous / next buttons and the "2 / 5"
+// counter. It never moves on its own.
 import { Image } from "emdash/ui";
 import { t } from "../../i18n/ui";
 import type { ImageValue } from "../../utils/media";
@@ -17,13 +18,15 @@ const button = "inline-flex size-10 items-center justify-center rounded-brand bo
 ---
 
 <section aria-roledescription="carousel" aria-label={t(locale, "carousel.label")} data-carousel class="mb-8">
-  <ul data-track tabindex="0" class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-brand bg-gray-100 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden">
+  <ul data-track tabindex="0" class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth rounded-brand [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden">
     {photos.map((photo, i) => {
       const width = photo.width ? Math.min(photo.width, 1920) : 1920;
       const height = photo.width && photo.height ? Math.round(width * (photo.height / photo.width)) : undefined;
+      const sizes = "(min-width: 896px) 896px, 100vw";
       return (
-        <li class="flex aspect-3/2 w-full shrink-0 snap-center items-center justify-center">
-          <Image image={photo} width={width} height={height} sizes="(min-width: 768px) 768px, 100vw" priority={i === 0} class="h-full w-full object-contain" />
+        <li class:list={["relative w-full shrink-0 snap-center overflow-hidden", many && "aspect-2/1"]}>
+          <Image image={photo} width={width} height={height} sizes={sizes} priority={i === 0} placeholder={false}
+            class:list={[many ? "absolute inset-0 h-full w-full object-cover" : "block h-auto w-full"]} />
         </li>
       );
     })}
